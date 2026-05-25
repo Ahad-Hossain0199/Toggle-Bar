@@ -1,0 +1,77 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial;
+}
+
+body{
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #111827;
+  color: white;
+}
+
+.container{
+  text-align: center;
+}
+
+/* switch */
+.switch{
+  position: relative;
+  display: inline-block;
+  width: 70px;
+  height: 40px;
+}
+
+.switch input{
+  display: none;
+}
+
+.slider{
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: #555;
+  border-radius: 40px;
+  transition: 0.4s;
+}
+
+.slider::before{
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  left: 5px;
+  top: 5px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.4s;
+}
+
+input:checked + .slider{
+  background: red;
+}
+
+input:checked + .slider::before{
+  transform: translateX(30px);
+}
+
+/* scary screen */
+.scary{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  background: black;
+}
+
+.scary img{
+  width: 100%;
+  height: 100%;
+    object-fit: cover;
+}
